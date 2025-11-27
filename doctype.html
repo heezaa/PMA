@@ -1,0 +1,269 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Model Logistik Gula Aren Banyumas</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            color: #FFC300; /* Warna kuning emas untuk judul */
+        }
+        .reveal section img {
+            max-height: 80vh; /* Agar gambar tidak terlalu besar */
+            width: auto;
+            border: none;
+            box-shadow: none;
+            background: none;
+        }
+        .citation {
+            font-size: 0.5em;
+            color: #aaa;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+        }
+        .r-stack {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <section>
+                <h2>Pengembangan Model Logistik Gula Aren di Banyumas</h2>
+                <h3>Berdasarkan Faktor Agroklimat dan Ekspansi Impor</h3>
+                <br>
+                <p><strong>Pemodelan Matematika A</strong></p>
+                <p>Universitas Jenderal Soedirman</p>
+                <aside class="notes">
+                    Perkenalkan tim dan topik. Jelaskan bahwa riset ini menggunakan pemodelan matematika untuk mengatasi masalah logistik UMKM.
+                </aside>
+            </section>
+
+            <section>
+                <h2>1. Urgensi Riset: UMKM Gula Aren</h2>
+                <div class="r-stack" style="text-align: left;">
+                    <div style="width: 80%;">
+                        <p><strong>A. Pilar Ekonomi Nasional</strong></p>
+                        <ul>
+                            [cite_start]<li>UMKM mencapai 99,99% dari total pelaku usaha nasional[cite: 32].</li>
+                            [cite_start]<li>Kontribusi sekitar 61% terhadap PDB Indonesia[cite: 33].</li>
+                        </ul>
+                        <p><strong>B. Tantangan Kompetisi Lokal</strong></p>
+                        <ul>
+                            [cite_start]<li>Produksi Gula Aren Banyumas tertekan oleh **Volume Impor Gula Nasional** yang membanjiri pasar[cite: 43, 44, 55].</li>
+                            [cite_start]<li>Faktor Internal Produksi dipengaruhi oleh **Agroklimat (Curah Hujan)** dan **Kapasitas Lahan**[cite: 45, 55].</li>
+                        </ul>
+                        <p><strong>C. Tujuan: Pemodelan Logistik</strong></p>
+                        <ul>
+                            [cite_start]<li>Menyusun model matematis logistik yang dapat memprediksi dan mengoptimalkan pertumbuhan UMKM gula aren[cite: 69].</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>2. Model Logistik Pertumbuhan Termodifikasi</h2>
+                <div style="display: flex; text-align: left; gap: 20px;">
+                    <div style="flex: 1;">
+                        <h3>Model Klasik</h3>
+                        <ul>
+                            [cite_start]<li>Memodelkan pertumbuhan hingga mencapai batas maksimum (Carrying Capacity, $K$)[cite: 104, 105].</li>
+                            <li>Persamaan Dasar:
+                                $$
+                                \frac{dN(t)}{dt}=rN(t)\left(1-\frac{N(t)}{K}\right)
+                                $$
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1;">
+                        <h3>Modifikasi & Inovasi</h3>
+                        [cite_start]<p>Model klasik menganggap $r$ dan $K$ konstan[cite: 53]. Riset ini memodifikasinya menjadi dinamis:</p>
+                        <ul>
+                            <li>$K \rightarrow \mathbf{K_{eff}}$ (Kapasitas Efektif)
+                                <ul>
+                                    [cite_start]<li>Dipengaruhi: Kapasitas Lahan ($KL$) dan Volume Impor Gula Nasional ($PI$)[cite: 55, 173].</li>
+                                </ul>
+                            </li>
+                            <li>$r \rightarrow \mathbf{r(t)}$ (Laju Intrinsik Dinamis)
+                                <ul>
+                                    [cite_start]<li>Dipengaruhi: Curah Hujan ($CH$)[cite: 55, 174].</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>3. Prosedur Riset (Ringkasan)</h2>
+                <table style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Tahap</th>
+                            <th>Fokus Utama</th>
+                            <th>Variabel Kunci</th>
+                            <th>Luaran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            [cite_start]<td>**Pengumpulan Data** [cite: 166, 167]</td>
+                            <td>Data sekunder dari BPS, BMKG, dan jurnal.</td>
+                            <td>$P, KL, PI, CH$</td>
+                            [cite_start]<td>Data 95% valid dan siap diolah[cite: 169].</td>
+                        </tr>
+                        <tr>
+                            [cite_start]<td>**Perumusan Model** [cite: 171]</td>
+                            <td>Integrasi $KL, PI$ ke $K_{eff}$ dan $CH$ ke $r(t)$.</td>
+                            <td>$K_{eff}, r(t)$</td>
+                            [cite_start]<td>Persamaan Model Termodifikasi[cite: 175].</td>
+                        </tr>
+                        <tr>
+                            [cite_start]<td>**Simulasi & Analisis** [cite: 177, 183]</td>
+                            <td>Solusi numerik $P(t)$ (Maple/R) dan Analisis Sensitivitas.</td>
+                            <td>$P(t)$</td>
+                            [cite_start]<td>Kurva simulasi dan analisis 2 skenario[cite: 182, 190].</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <aside class="notes">
+                    Jelaskan fokus pada data sekunder, kemudian tahap inti di mana variabel eksternal diinput ke model.
+                </aside>
+            </section>
+
+            <section>
+                <h2>4. Data Input dan Model Terbentuk</h2>
+                <div style="display: flex; gap: 30px;">
+                    <div style="flex: 1; text-align: left;">
+                        <h3>Input Variabel Kunci (Data 2024)</h3>
+                        <ul>
+                            [cite_start]<li>**Kapasitas Lahan ($KL$):** 6.62 Ha [cite: 221] [cite_start]$\rightarrow K_{max} \approx 99.300 \text{ kg}$[cite: 222].</li>
+                            [cite_start]<li>**Volume Impor ($PI$):** $5,31 \times 10^9 \text{ kg}$[cite: 218].</li>
+                            [cite_start]<li>**Curah Hujan Rata-rata ($CH$):** 261.24 mm[cite: 219].</li>
+                        </ul>
+                        <h3>Persamaan Logistik Termodifikasi</h3>
+                        <p>Setelah substitusi nilai numerik:</p>
+                        $$
+                        \frac{dP}{dt} = 0,06938 \cdot P(t) \left(1 - \frac{P(t)}{98.237,29}\right)
+                        $$
+                        <p style="font-size: 0.8em;">*Dimana: $r(t)=0,06938$ dan $K_{eff}=98.237,29 \text{ kg}$.*</p>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <h3>Dinamika Curah Hujan (2024)</h3>
+                        <p style="font-size: 0.7em; margin-top: -10px;">(Periode kering inti Bulan 5-8, Puncak hujan Bulan 11)</p>
+                        
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>5. Analisis Sensitivitas (Faktor Paling Kritis)</h2>
+
+                <section>
+                    <h3>Kapasitas Daya Dukung ($K_{eff}$) - Jangka Panjang</h3>
+                    <div style="text-align: left;">
+                        <p><strong>Variabel Paling Sensitif adalah Perubahan Lahan ($KL$)</strong></p>
+                        <ul>
+                            [cite_start]<li>**Lahan Naik 50% ($9.93 \text{ Ha}$):** $K_{eff}$ lonjak signifikan $\mathbf{(+49.650 \text{ kg})}$[cite: 241].</li>
+                            [cite_start]<li>**Lahan Turun 50% ($3.31 \text{ Ha}$):** $K_{eff}$ anjlok drastis menjadi setengahnya[cite: 242].</li>
+                            [cite_start]<li class="fragment">**Impor Naik/Turun 50%:** Hanya mengubah $K_{eff}$ sekitar $\mathbf{\pm 531 \text{ kg}}$[cite: 240].</li>
+                        </ul>
+                        <p class="fragment"><strong>Kesimpulan:</strong> Intervensi pada **Luas Lahan** jauh lebih efektif dalam menaikkan kapasitas produksi maksimum dibanding menahan Impor.</p>
+                    </div>
+                    
+                </section>
+
+                <section>
+                    <h3>Laju Pertumbuhan Intrinsik ($r(t)$) - Jangka Pendek</h3>
+                    <div style="text-align: left;">
+                        <ul>
+                            [cite_start]<li>**Curah Hujan Naik 50% (Ekstrem Basah):** $r_{net}$ anjlok mendekati $\mathbf{0.0041}$[cite: 243].
+                                [cite_start]<ul><li>Dampak: Produksi $\mathbf{stagnan/macet}$ karena kendala pemanenan dan pengolahan[cite: 243].</li></ul>
+                            </li>
+                            [cite_start]<li class="fragment">**Curah Hujan Turun 50% (Kemarau):** $r_{net}$ naik hampir $\mathbf{2 \times}$ lipat $\mathbf{(0.1347)}$[cite: 245].
+                                [cite_start]<ul><li>Dampak: Kondisi kering sangat $\mathbf{menguntungkan}$ kecepatan produksi[cite: 245].</li></ul>
+                            </li>
+                        </ul>
+                        <p class="fragment"><strong>Kesimpulan:</strong> Curah hujan adalah **titik kritis** operasional harian/musiman UMKM.</p>
+                    </div>
+                </section>
+            </section>
+
+            <section>
+                <h2>6. Prediksi Jangka Panjang (Steady State)</h2>
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 1;">
+                        [cite_start]<p style="font-size: 1.1em; text-align: left;">Kurva menunjukkan pertumbuhan logistik yang melandai setelah bulan ke-60[cite: 267, 268].</p>
+                        <ul style="text-align: left;">
+                            [cite_start]<li>**Batas Stabilisasi:** Produksi akan stabil pada nilai Kapasitas Efektif ($\mathbf{K_{eff}}$)[cite: 269].</li>
+                            [cite_start]<li>**Nilai $\mathbf{K_{eff}}$:** $\approx \mathbf{98.237 \text{ kg}}$[cite: 269].</li>
+                            [cite_start]<li>**Implikasi:** Tanpa intervensi perluasan lahan atau mitigasi tekanan, UMKM Gula Aren Banyumas akan mencapai titik jenuh ini[cite: 270].</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1;">
+                        
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>7. Kesimpulan dan Rekomendasi</h2>
+                <div style="display: flex; gap: 30px;">
+                    <div style="flex: 1; text-align: left;">
+                        <h3>Kesimpulan</h3>
+                        <ol>
+                            [cite_start]<li>**Faktor Paling Dominan:** Perubahan **Kapasitas Lahan** adalah penentu utama $K_{eff}$[cite: 241].</li>
+                            [cite_start]<li>**Risiko Operasional:** Curah hujan adalah variabel kritis yang sangat mempengaruhi laju produksi ($r(t)$) di musim panen[cite: 243, 245].</li>
+                            [cite_start]<li>**Keterbatasan:** Kapasitas lahan yang kini terdata hanya $\mathbf{6.62 \text{ Ha}}$ mengindikasikan potensi lahan belum dimanfaatkan secara optimal[cite: 276].</li>
+                        </ol>
+                    </div>
+                    <div style="flex: 1; text-align: left;">
+                        <h3>Rekomendasi Strategis</h3>
+                        <ul>
+                            [cite_start]<li>**Prioritas:** Perluasan/intensifikasi lahan dan peningkatan jumlah pohon produktif untuk mendongkrak $K_{max}$[cite: 277].</li>
+                            [cite_start]<li>**Mitigasi Musim Hujan:** Kembangkan teknologi pasca-panen (pengeringan/tungku efisien) untuk mengatasi anjloknya $r(t)$ saat musim basah[cite: 278].</li>
+                            [cite_start]<li>**Daya Saing:** Tingkatkan efisiensi rantai pasok dan perbaikan kualitas untuk meningkatkan daya saing di tengah tekanan impor[cite: 278].</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            history: true,
+            center: true,
+            transition: 'slide', // none/fade/slide/convex/concave/zoom
+            // Konfigurasi MathJax
+            math: {
+                mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',
+                config: 'tex-mml-chtml',
+                tex: {
+                    inlineMath: [['$', '$'], ['\\(', '\\)']]
+                }
+            },
+            plugins: [ RevealMath ]
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/math/math.js"></script>
+</body>
+</html>
